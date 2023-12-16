@@ -6,5 +6,6 @@ module.exports = {
     title: `Simmons Foundation 101`,
     siteUrl: `https://www.yourdomain.tld`,
   },
-  plugins: [],
+  plugins: ["gatsby-plugin-image",
+            "gatsby-plugin-sharp",],
 }
