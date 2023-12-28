@@ -1,7 +1,7 @@
-// Step 1: Import React
 import * as React from 'react'
 import Layout from '../components/layout'
-// Step 2: Define your component
+import Seo from '../components/seo'
+
 const MissionPage = () => {
     return (
     <Layout pageTitle="Our Mission">
@@ -10,12 +10,6 @@ const MissionPage = () => {
   )
 }
 
-// Step 3: Export your component
-export const Head = () => (
-    <>
-      <title>Our Mission</title>
-      <meta name="description" content="Your description" />
-    </>
-  )
+export const Head = () => <Seo title= 'Our Mission'/>
 
 export default MissionPage
