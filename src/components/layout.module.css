@@ -1,10 +1,15 @@
 .container {
   margin: auto;
-  max-width: 600px;
+  max-width: 100%;
+  height: 60vh;
   font-family: sans-serif;
+  background-color: rgb(197,174,145);
 }
 .heading {
-  color: rebeccapurple;
+  color: rgb(51, 70, 153);
+}
+.nav-container {
+  margin: auto;
 }
 .nav-links {
   display: flex;
@@ -15,11 +20,11 @@
   padding-right: 2rem;
 }
 .nav-link-text {
-  color: black;
+  color: white;
 }
 .site-title {
   font-size: 3rem;
-  color: gray;
+  color: rgb(86, 57, 57);
   font-weight: 700;
   margin: 3rem 0;
 }
