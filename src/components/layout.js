@@ -3,6 +3,7 @@ import { Link, useStaticQuery, graphql } from 'gatsby'
 import {
   container,
   heading,
+  masthead,
   navLinks,
   navLinkItem,
   navLinkText,
@@ -47,7 +48,7 @@ const Layout = ({ pageTitle, children }) => {
           </li>
         </ul>
       </nav>
-      <main>
+        <main>
         <h1 className={heading}>{pageTitle}</h1>
         {children}
       </main>
