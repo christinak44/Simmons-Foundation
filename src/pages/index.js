@@ -21,8 +21,8 @@ const IndexPage = () => {
         <div className={styles.heroContent}>
           <h1 className={styles.heroTitle}>Welcome to The Simmons Foundation</h1>
           <p className={styles.heroSubtitle}>
-            Uplifting and supporting male youths of color in our community through mentorship, 
-            education, and positive change.
+            Building stronger futures for young men through meaningful connections, 
+            real-world skills, and unwavering support.
           </p>
           <div className={styles.heroButtons}>
             <Link to="/about" className={styles.buttonPrimary}>
@@ -40,8 +40,8 @@ const IndexPage = () => {
         <div className={styles.featureCard}>
           <h2>Our Mission</h2>
           <p>
-            Empowering our youths through mentorship, educational support, and 
-            life skills development to help them reach their full potential.
+            Creating pathways to success for young men by connecting them with 
+            mentors, resources, and opportunities that build confidence and character.
           </p>
           <Link to="/mission" className={styles.link}>
             Read More →
@@ -50,8 +50,8 @@ const IndexPage = () => {
         <div className={styles.featureCard}>
           <h2>Get Involved</h2>
           <p>
-            Join us in uplifting the next generation. Whether through mentorship, volunteering, 
-            or support, your involvement makes a difference.
+            Your time, talent, or financial support can transform a young person's future. 
+            Discover how you can make a meaningful contribution to our community.
           </p>
           <Link to="/contact" className={styles.link}>
             Contact Us →
@@ -60,8 +60,8 @@ const IndexPage = () => {
         <div className={styles.featureCard}>
           <h2>Community Updates</h2>
           <p>
-            Stay connected with our latest programs, events, and initiatives supporting 
-            male youths within our community.
+            Follow along as we share stories of growth, celebrate achievements, and 
+            highlight the impact we're making together in our community.
           </p>
           <Link to="/blog" className={styles.link}>
             View Posts →

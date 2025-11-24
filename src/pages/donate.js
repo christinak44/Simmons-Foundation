@@ -69,18 +69,18 @@ const DonatePage = () => {
           <div className={styles.donateInfo}>
             <h2>Make a Difference Today</h2>
             <p>
-              Your generous donation helps us continue our mission of uplifting and supporting 
-              male youths of color in our community. Every contribution, no matter the size, 
-              directly impacts the lives of young men who need our support.
+              Your support directly funds programs that change lives. From matching 
+              mentors with mentees to providing essential resources, every dollar 
+              helps us expand our reach and deepen our impact in the community.
             </p>
             <div className={styles.benefits}>
-              <h3>Your donation supports:</h3>
+              <h3>Your donation funds:</h3>
               <ul>
-                <li>Mentorship programs connecting youth with positive role models</li>
-                <li>Educational support and tutoring services</li>
-                <li>Life skills development workshops</li>
-                <li>Community engagement and leadership opportunities</li>
-                <li>Safe spaces for growth, dialogue, and connection</li>
+                <li>Mentor training and ongoing support for our volunteer network</li>
+                <li>Academic resources, tutoring materials, and scholarship assistance</li>
+                <li>Workshop supplies and program materials for skills development</li>
+                <li>Community events, field trips, and leadership retreats</li>
+                <li>Operational costs that keep our programs accessible and effective</li>
               </ul>
             </div>
           </div>

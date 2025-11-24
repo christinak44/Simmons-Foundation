@@ -8,9 +8,10 @@ const MissionPage = () => {
       <div>
         <h2>Our Mission</h2>
         <p>
-          The Simmons Foundation is committed to uplifting and empowering male youths of color 
-          in our community. We provide mentorship, educational support, and life skills 
-          development to help young men navigate challenges and achieve their goals.
+          We exist to ensure that every young man in our community has access to the 
+          guidance, tools, and support network needed to build a successful future. 
+          Through intentional programming and genuine relationships, we help youth 
+          overcome obstacles and create meaningful change in their lives.
         </p>
         
         <h3>Core Values</h3>
@@ -29,28 +30,29 @@ const MissionPage = () => {
         
         <h3>Our Programs</h3>
         <p>
-          Through various initiatives, we focus on:
+          Our comprehensive approach includes:
         </p>
         <ul style={{ lineHeight: '1.8' }}>
-          <li>Mentorship programs connecting youth with experienced community members</li>
-          <li>Educational support and tutoring services</li>
-          <li>Life skills workshops and development programs</li>
-          <li>Community service and leadership opportunities</li>
-          <li>Safe spaces for dialogue, growth, and connection</li>
+          <li><strong>One-on-One Mentoring:</strong> Personalized guidance from committed adults who invest in long-term relationships</li>
+          <li><strong>Academic Excellence:</strong> Tutoring, study groups, and college preparation support</li>
+          <li><strong>Practical Life Skills:</strong> Financial literacy, career readiness, and personal development workshops</li>
+          <li><strong>Leadership Development:</strong> Opportunities to serve, lead, and give back to the community</li>
+          <li><strong>Supportive Community:</strong> Regular gatherings where youth can share experiences and build lasting friendships</li>
         </ul>
         
         <h3>Making a Difference</h3>
         <p>
-          Every young man deserves the opportunity to thrive. The Simmons Foundation works 
-          tirelessly to create those opportunities, providing support, resources, and 
-          encouragement to help male youths of color reach their full potential and become 
-          positive contributors to their communities.
+          The impact we make is measured not just in programs completed, but in lives 
+          transformed. We've seen young men discover their purpose, develop their talents, 
+          and step into leadership roles they never imagined possible. Our work creates 
+          a ripple effect—when one young person succeeds, they inspire others and 
+          strengthen our entire community.
         </p>
         
         <p style={{ marginTop: '2rem' }}>
-          <strong>Want to get involved?</strong> Whether you're interested in mentoring, 
-          volunteering, or supporting our programs, we'd love to hear from you. 
-          <a href="/contact" style={{ color: 'var(--primary)', textDecoration: 'none' }}> Contact us</a> to learn more.
+          <strong>Ready to be part of the change?</strong> We're always looking for 
+          dedicated mentors, volunteers, and partners who share our commitment to 
+          youth development. <a href="/contact" style={{ color: 'var(--primary)', textDecoration: 'none' }}> Reach out</a> to explore how you can contribute.
         </p>
       </div>
     </Layout>
