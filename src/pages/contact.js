@@ -198,11 +198,6 @@ const ContactPage = () => {
               >
                 {isSubmitting ? 'Sending...' : 'Send Message'}
               </button>
-
-              <p className={styles.disclaimer}>
-                * This form uses Netlify Forms. In production, ensure Netlify Forms 
-                is enabled in your Netlify settings.
-              </p>
             </form>
           </div>
         </div>
