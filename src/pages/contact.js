@@ -89,6 +89,15 @@ const ContactPage = () => {
 
           <div className={styles.contactForm}>
             <h2>Send Us a Message</h2>
+            {/* Hidden form for Netlify to detect during build */}
+            <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+              <input type="hidden" name="form-name" value="contact" />
+              <input type="text" name="type" />
+              <input type="text" name="name" />
+              <input type="email" name="email" />
+              <input type="text" name="subject" />
+              <textarea name="message"></textarea>
+            </form>
             <form onSubmit={handleSubmit} className={styles.form} name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
               <input type="hidden" name="form-name" value="contact" />
               <p style={{ display: 'none' }}>
