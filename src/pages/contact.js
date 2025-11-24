@@ -27,27 +27,29 @@ const ContactPage = () => {
     setIsSubmitting(true)
     setSubmitStatus(null)
 
-    // In production, this would submit to a backend service or form handler
-    // Options: Netlify Forms, Formspree, EmailJS, or custom API endpoint
+    // Submit to Netlify Forms
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000))
+      const form = e.target
+      const formDataToSubmit = new FormData(form)
       
-      // In production, replace with actual form submission:
-      // const response = await fetch('/.netlify/functions/contact', {
-      //   method: 'POST',
-      //   headers: { 'Content-Type': 'application/json' },
-      //   body: JSON.stringify(formData)
-      // })
-      
-      setSubmitStatus('success')
-      setFormData({
-        name: '',
-        email: '',
-        subject: '',
-        message: '',
-        type: 'feedback'
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(formDataToSubmit).toString()
       })
+      
+      if (response.ok) {
+        setSubmitStatus('success')
+        setFormData({
+          name: '',
+          email: '',
+          subject: '',
+          message: '',
+          type: 'feedback'
+        })
+      } else {
+        setSubmitStatus('error')
+      }
     } catch (error) {
       setSubmitStatus('error')
     } finally {
