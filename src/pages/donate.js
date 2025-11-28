@@ -6,7 +6,7 @@ import * as styles from './donate.module.css'
 const DonatePage = () => {
   const widgetRef = React.useRef(null)
 
-  // Load Donorbox widget script and create widget
+  // Load Donorbox OmniGive form
   React.useEffect(() => {
     const widgetContainer = widgetRef.current
     if (!widgetContainer) return
@@ -16,7 +16,8 @@ const DonatePage = () => {
 
     const createWidget = () => {
       if (widgetContainer && !widgetContainer.querySelector('dbox-widget')) {
-        // Directly set innerHTML to inject the widget (safe - we control the content)
+        // Create the OmniGive widget using the provided embed code
+        // Note: OmniGive doesn't support custom CSS, so we only style the container
         widgetContainer.innerHTML = '<dbox-widget campaign="simmons-foundation-101-general-funding-1" type="donation_form" enable-auto-scroll="true"></dbox-widget>'
       }
     }
@@ -31,7 +32,7 @@ const DonatePage = () => {
     const existingScript = document.querySelector('script[src="https://donorbox.org/widgets.js"]')
     
     if (!existingScript) {
-      // Load the script
+      // Load the OmniGive script
       const script = document.createElement('script')
       script.type = 'module'
       script.src = 'https://donorbox.org/widgets.js'
@@ -87,12 +88,14 @@ const DonatePage = () => {
 
           <div className={styles.donateForm}>
             <h2>Donate Now</h2>
-            <div 
-              className={styles.donorboxWidget} 
-              ref={widgetRef}
-            >
-              <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--gray-600)' }}>
-                <p>Loading donation form...</p>
+            <div style={{ width: '100%', maxWidth: '100%', overflowX: 'hidden', overflowY: 'visible', boxSizing: 'border-box' }}>
+              <div 
+                className={styles.donorboxWidget} 
+                ref={widgetRef}
+              >
+                <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--gray-600)' }}>
+                  <p>Loading donation form...</p>
+                </div>
               </div>
             </div>
           </div>

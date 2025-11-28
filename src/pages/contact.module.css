@@ -4,6 +4,12 @@
   padding: 0;
 }
 
+@media (max-width: 768px) {
+  .contactContainer {
+    padding: 0 1rem;
+  }
+}
+
 .contactContent {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
@@ -177,13 +183,105 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
+  .contactContent {
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .contactInfo h2 {
+    font-size: 1.75rem;
+  }
+
+  .contactInfo > p {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .infoSection {
+    padding: 1.5rem;
+  }
+
+  .infoSection h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+
   .contactForm {
     padding: 1.5rem;
   }
 
-  .contactInfo {
-    padding: 0 1rem;
+  .contactForm h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .contactContainer {
+    padding: 0 0.75rem;
+  }
+
+  .contactContent {
+    gap: 1.25rem;
+  }
+
+  .contactInfo h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .contactInfo > p {
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .infoSection {
+    padding: 1.25rem;
+  }
+
+  .infoSection h3 {
+    font-size: 1.1rem;
+  }
+
+  .infoItem {
+    margin-bottom: 1rem;
+  }
+
+  .infoItem strong {
+    font-size: 0.95rem;
+  }
+
+  .infoItem p {
+    font-size: 0.9rem;
+  }
+
+  .contactForm {
+    padding: 1.25rem;
+  }
+
+  .contactForm h2 {
+    font-size: 1.35rem;
+  }
+
+  .form {
+    gap: 1.25rem;
+  }
+
+  .label {
+    font-size: 0.9rem;
+  }
+
+  .input,
+  .select,
+  .textarea {
+    padding: 0.875rem;
+    font-size: 0.95rem;
+  }
+
+  .submitButton {
+    padding: 1rem 1.5rem;
+    font-size: 1.1rem;
   }
 }
 
