@@ -1,9 +1,11 @@
 import * as React from 'react'
 import { Link, useStaticQuery, graphql } from 'gatsby'
 import * as styles from './layout.module.css'
-import { StaticImage } from 'gatsby-plugin-image'
+import sfLogo from '../images/sf_logo.svg'
 
 const Layout = ({ pageTitle, children }) => {
+  const [menuOpen, setMenuOpen] = React.useState(false)
+
   const data = useStaticQuery(graphql`
   query {
     site {
@@ -35,70 +37,34 @@ const Layout = ({ pageTitle, children }) => {
           <div className={styles.navRow}>
             <div className={styles.siteBranding}>
               <Link to="/">
-                <StaticImage 
-                  width={330} 
-                  src="../images/Simmons Foundation_transparent.png" 
+                <img
+                  src={sfLogo}
                   alt="Simmons Foundation Logo"
-                  style={{ maxHeight: '117px', width: 'auto' }}
+                  style={{ height: '38px', width: 'auto' }}
                 />
               </Link>
             </div>
-            <nav className={styles.navLinks}>
+            <nav className={`${styles.navLinks}${menuOpen ? ` ${styles.navLinksOpen}` : ''}`}>
               <ul className={styles.navLinkItem}>
-                <li>
-                  <Link 
-                    to="/" 
-                    className={styles.navLinkText}
-                    activeStyle={{ color: 'var(--bright-teal)', backgroundColor: 'rgba(74, 155, 168, 0.2)', fontWeight: 600 }}
-                  >
-                    Home
-                  </Link>
-                </li>
-                <li>
-                  <Link 
-                    to="/about" 
-                    className={styles.navLinkText}
-                    activeStyle={{ color: 'var(--bright-teal)', backgroundColor: 'rgba(74, 155, 168, 0.2)', fontWeight: 600 }}
-                  >
-                    About Us
-                  </Link>
-                </li>
-                <li>
-                  <Link 
-                    to="/mission" 
-                    className={styles.navLinkText}
-                    activeStyle={{ color: 'var(--bright-teal)', backgroundColor: 'rgba(74, 155, 168, 0.2)', fontWeight: 600 }}
-                  >
-                    Our Mission
-                  </Link>
-                </li>
-                <li>
-                  <Link 
-                    to="/blog" 
-                    className={styles.navLinkText}
-                    activeStyle={{ color: 'var(--bright-teal)', backgroundColor: 'rgba(74, 155, 168, 0.2)', fontWeight: 600 }}
-                  >
-                    We Out Here
-                  </Link>
-                </li>
-                <li>
-                  <Link 
-                    to="/donate" 
-                    className={styles.navLinkText}
-                    activeStyle={{ color: 'var(--bright-teal)', backgroundColor: 'rgba(74, 155, 168, 0.2)', fontWeight: 600 }}
-                  >
-                    Donate
-                  </Link>
-                </li>
-                <li>
-                  <Link 
-                    to="/contact" 
-                    className={styles.navLinkText}
-                    activeStyle={{ color: 'var(--bright-teal)', backgroundColor: 'rgba(74, 155, 168, 0.2)', fontWeight: 600 }}
-                  >
-                    Contact
-                  </Link>
-                </li>
+                {[
+                  { to: '/', label: 'Home' },
+                  { to: '/about', label: 'About Us' },
+                  { to: '/mission', label: 'Our Mission' },
+                  { to: '/blog', label: 'We Out Here' },
+                  { to: '/donate', label: 'Donate' },
+                  { to: '/contact', label: 'Contact' },
+                ].map(({ to, label }) => (
+                  <li key={to}>
+                    <Link
+                      to={to}
+                      className={styles.navLinkText}
+                      activeStyle={{ color: 'var(--bright-teal)', backgroundColor: 'rgba(58, 173, 190, 0.15)', fontWeight: 600 }}
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
               <div className={styles.socialLinks}>
                 <a 
@@ -125,15 +91,35 @@ const Layout = ({ pageTitle, children }) => {
                 </a>
               </div>
             </nav>
+            <button
+              className={styles.hamburger}
+              onClick={() => setMenuOpen(prev => !prev)}
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={menuOpen}
+            >
+              {menuOpen ? (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                </svg>
+              ) : (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                </svg>
+              )}
+            </button>
           </div>
         </div>
       </div>
       <main>
         {pageTitle ? (
-          <div className={styles.mainContainer}>
-            <h1 className={styles.heading}>{pageTitle}</h1>
-            {children}
-          </div>
+          <>
+            <div className={styles.pageHeader}>
+              <h1 className={styles.pageHeaderTitle}>{pageTitle}</h1>
+            </div>
+            <div className={styles.mainContainer}>
+              {children}
+            </div>
+          </>
         ) : (
           <>
             {children}

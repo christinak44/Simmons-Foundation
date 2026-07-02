@@ -50,9 +50,9 @@ const MissionPage = () => {
         </p>
         
         <p style={{ marginTop: '2rem' }}>
-          <strong>Ready to be part of the change?</strong> We're always looking for 
-          dedicated mentors, volunteers, and partners who share our commitment to 
-          youth development. <a href="/contact" style={{ color: 'var(--primary)', textDecoration: 'none' }}> Reach out</a> to explore how you can contribute.
+          <strong>Ready to be part of the change?</strong> We're always looking for
+          dedicated mentors, volunteers, and partners who share our commitment to
+          youth development. <a href="/contact" style={{ color: 'var(--deep-teal)', textDecoration: 'none' }}> Reach out</a> to explore how you can contribute.
         </p>
       </div>
     </Layout>

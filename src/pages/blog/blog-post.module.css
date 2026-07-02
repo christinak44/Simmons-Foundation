@@ -10,34 +10,33 @@
   align-items: center;
   margin-bottom: 2rem;
   padding-bottom: 1rem;
-  border-bottom: 2px solid var(--gray-300);
+  border-bottom: 1px solid rgba(38, 90, 110, 0.15);
   flex-wrap: wrap;
   gap: 1rem;
 }
 
 .blogDate {
-  color: var(--gray-600);
-  font-size: 1rem;
+  color: #6b7280;
+  font-size: 0.9rem;
   font-weight: 500;
 }
 
 .backLink {
-  color: var(--secondary);
+  color: var(--deep-teal);
   text-decoration: none;
   font-weight: 500;
-  transition: color 0.3s ease;
+  transition: color 0.2s ease;
 }
 
 .backLink:hover {
-  color: var(--primary);
-  text-decoration: underline;
+  color: var(--bright-teal);
 }
 
 .heroImageContainer {
   margin-bottom: 2.5rem;
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
 }
 
 .heroImage {
@@ -46,31 +45,23 @@
 }
 
 .blogContent {
-  color: var(--gray-800);
-  line-height: 1.8;
-  font-size: 1.1rem;
+  color: #1f2937;
+  line-height: 1.85;
+  font-size: 1.05rem;
 }
 
 .blogContent h1,
 .blogContent h2,
 .blogContent h3,
 .blogContent h4 {
-  color: var(--primary);
+  color: var(--deep-teal);
   margin-top: 2rem;
   margin-bottom: 1rem;
 }
 
-.blogContent h1 {
-  font-size: 2.5rem;
-}
-
-.blogContent h2 {
-  font-size: 2rem;
-}
-
-.blogContent h3 {
-  font-size: 1.5rem;
-}
+.blogContent h1 { font-size: 2.2rem; }
+.blogContent h2 { font-size: 1.75rem; }
+.blogContent h3 { font-size: 1.35rem; }
 
 .blogContent p {
   margin-bottom: 1.5rem;
@@ -92,7 +83,7 @@
 }
 
 .blogContent a:hover {
-  color: var(--primary);
+  color: var(--white);
 }
 
 .blogContent strong {
@@ -102,6 +93,13 @@
 
 .blogContent em {
   font-style: italic;
+}
+
+.blogContent img {
+  width: 100%;
+  border-radius: 10px;
+  margin: 1.5rem 0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
 }
 
 @media (max-width: 768px) {
@@ -114,4 +112,3 @@
     align-items: flex-start;
   }
 }
-

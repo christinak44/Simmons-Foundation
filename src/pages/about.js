@@ -38,9 +38,9 @@ const AboutPage = () => {
           achieve, and the positive change we see in our community.
         </p>
         
-        <p style={{ marginTop: '2rem', fontStyle: 'italic', color: 'var(--gray-600)' }}>
-          Curious about how we work or interested in partnering with us? 
-          <a href="/contact" style={{ color: 'var(--primary)', textDecoration: 'none' }}> Let's start a conversation</a>.
+        <p style={{ marginTop: '2rem', fontStyle: 'italic', color: '#6b7280' }}>
+          Curious about how we work or interested in partnering with us?
+          <a href="/contact" style={{ color: 'var(--deep-teal)', textDecoration: 'none' }}> Let's start a conversation</a>.
         </p>
       </div>
     </Layout>

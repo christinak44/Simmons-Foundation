@@ -1,97 +1,96 @@
 import * as React from 'react'
 import { Link, graphql } from 'gatsby'
+import { GatsbyImage, getImage } from 'gatsby-plugin-image'
 import Layout from '../../components/layout'
 import Seo from '../../components/seo'
 import * as styles from './blog.module.css'
 
 const BlogPage = ({ data }) => {
-  // Filter out unpublished posts
   const publishedPosts = data.allMdx.nodes.filter(
     node => node.frontmatter.published !== false
   )
 
+  const [featured, ...rest] = publishedPosts
+
   return (
-    <Layout pageTitle="We Out Here - Event Posts">
+    <Layout>
+      <section className={styles.blogHero}>
+        <h1 className={styles.blogHeroTitle}>We Out Here</h1>
+        <p className={styles.blogHeroTagline}>Stories, events, and moments from our community</p>
+      </section>
+
       <div className={styles.blogContainer}>
         {publishedPosts.length === 0 ? (
-          <div className={styles.comingSoonContainer}>
-            <div className={styles.comingSoonContent}>
-              <h2 className={styles.comingSoonTitle}>Updates Coming Soon</h2>
-              <p className={styles.comingSoonText}>
-                We're working on bringing you the latest news and events from our community.
-                Check back soon for updates!
-              </p>
-            </div>
-            <div className={styles.carouselContainer}>
-              <div className={styles.carousel}>
-                <div className={styles.carouselTrack}>
-                  <div className={styles.carouselSlide}>
-                    <img 
-                      src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=600&fit=crop&q=80" 
-                      alt="Community members working together"
-                      className={styles.carouselImage}
-                    />
-                  </div>
-                  <div className={styles.carouselSlide}>
-                    <img 
-                      src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=800&h=600&fit=crop&q=80" 
-                      alt="People of color in community gathering"
-                      className={styles.carouselImage}
-                    />
-                  </div>
-                  <div className={styles.carouselSlide}>
-                    <img 
-                      src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&h=600&fit=crop&q=80" 
-                      alt="Community engagement and support"
-                      className={styles.carouselImage}
-                    />
-                  </div>
-                  <div className={styles.carouselSlide}>
-                    <img 
-                      src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&h=600&fit=crop&q=80" 
-                      alt="Diverse community members collaborating"
-                      className={styles.carouselImage}
-                    />
-                  </div>
-                  <div className={styles.carouselSlide}>
-                    <img 
-                      src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800&h=600&fit=crop&q=80" 
-                      alt="Community celebration and unity"
-                      className={styles.carouselImage}
-                    />
-                  </div>
-                  {/* Duplicate slides for seamless loop */}
-                  <div className={styles.carouselSlide}>
-                    <img 
-                      src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=600&fit=crop&q=80" 
-                      alt="Community members working together"
-                      className={styles.carouselImage}
-                    />
-                  </div>
-                  <div className={styles.carouselSlide}>
-                    <img 
-                      src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=800&h=600&fit=crop&q=80" 
-                      alt="People of color in community gathering"
-                      className={styles.carouselImage}
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div className={styles.comingSoonContent}>
+            <h2 className={styles.comingSoonTitle}>Updates Coming Soon</h2>
+            <p className={styles.comingSoonText}>
+              We're working on bringing you the latest news and events from our community.
+              Check back soon for updates!
+            </p>
           </div>
         ) : (
-          <div className={styles.blogGrid}>
-            {publishedPosts.map(node => (
-              <article key={node.id} className={styles.blogCard}>
-                <h2 className={styles.blogTitle}>
-                  <Link to={`/blog/${node.frontmatter.slug}`} className={styles.blogLink}>
-                    {node.frontmatter.title}
-                  </Link>
-                </h2>
-                <p className={styles.blogDate}>Posted: {node.frontmatter.date}</p>
-              </article>
-            ))}
-          </div>
+          <>
+            {featured && (() => {
+              const featuredImage = getImage(featured.frontmatter.hero_image)
+              return (
+                <article className={styles.featuredCard}>
+                  {featuredImage && (
+                    <Link to={`/blog/${featured.frontmatter.slug}`} className={styles.featuredImageLink}>
+                      <GatsbyImage
+                        image={featuredImage}
+                        alt={featured.frontmatter.hero_image_alt || featured.frontmatter.title}
+                        className={styles.featuredImage}
+                      />
+                    </Link>
+                  )}
+                  <div className={styles.featuredBody}>
+                    <span className={styles.featuredLabel}>Latest Post</span>
+                    <p className={styles.featuredDate}>{featured.frontmatter.date}</p>
+                    <h2 className={styles.featuredTitle}>
+                      <Link to={`/blog/${featured.frontmatter.slug}`} className={styles.featuredTitleLink}>
+                        {featured.frontmatter.title}
+                      </Link>
+                    </h2>
+                    <Link to={`/blog/${featured.frontmatter.slug}`} className={styles.featuredCta}>
+                      View Post →
+                    </Link>
+                  </div>
+                </article>
+              )
+            })()}
+
+            {rest.length > 0 && (
+              <div className={styles.blogGrid}>
+                {rest.map(node => {
+                  const image = getImage(node.frontmatter.hero_image)
+                  return (
+                    <article key={node.id} className={styles.blogCard}>
+                      {image && (
+                        <Link to={`/blog/${node.frontmatter.slug}`} className={styles.cardImageLink}>
+                          <GatsbyImage
+                            image={image}
+                            alt={node.frontmatter.hero_image_alt || node.frontmatter.title}
+                            className={styles.cardImage}
+                          />
+                        </Link>
+                      )}
+                      <div className={styles.cardBody}>
+                        <p className={styles.blogDate}>{node.frontmatter.date}</p>
+                        <h2 className={styles.blogTitle}>
+                          <Link to={`/blog/${node.frontmatter.slug}`} className={styles.blogLink}>
+                            {node.frontmatter.title}
+                          </Link>
+                        </h2>
+                        <Link to={`/blog/${node.frontmatter.slug}`} className={styles.readMore}>
+                          View Post →
+                        </Link>
+                      </div>
+                    </article>
+                  )
+                })}
+              </div>
+            )}
+          </>
         )}
       </div>
     </Layout>
@@ -107,6 +106,12 @@ export const query = graphql`
           title
           slug
           published
+          hero_image_alt
+          hero_image {
+            childImageSharp {
+              gatsbyImageData(width: 900, height: 600, layout: CONSTRAINED)
+            }
+          }
         }
         id
       }
@@ -114,6 +119,6 @@ export const query = graphql`
   }
 `
 
-export const Head = () => <Seo title="Event Posts" />
+export const Head = () => <Seo title="We Out Here" />
 
 export default BlogPage

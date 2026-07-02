@@ -120,15 +120,14 @@
 }
 
 .featureCard {
-  background: rgba(168, 184, 196, 0.15);
-  border: 1px solid rgba(74, 155, 168, 0.3);
+  background: #ffffff;
+  border: 1px solid rgba(38, 90, 110, 0.12);
   border-radius: 16px;
   padding: 2.5rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 2px 12px rgba(38, 90, 110, 0.08);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
-  backdrop-filter: blur(10px);
 }
 
 .featureCard::before {
@@ -146,9 +145,8 @@
 
 .featureCard:hover {
   transform: translateY(-6px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
-  border-color: var(--bright-teal);
-  background: rgba(168, 184, 196, 0.25);
+  box-shadow: 0 12px 32px rgba(38, 90, 110, 0.15);
+  border-color: rgba(38, 90, 110, 0.25);
 }
 
 .featureCard:hover::before {
@@ -156,30 +154,30 @@
 }
 
 .featureCard h2 {
-  color: var(--white);
-  font-size: 1.5rem;
+  color: var(--deep-teal);
+  font-size: 1.4rem;
   margin-bottom: 1rem;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
 .featureCard p {
-  color: rgba(255, 255, 255, 0.85);
+  color: #374151;
   line-height: 1.7;
   margin-bottom: 1.5rem;
   font-size: 0.95rem;
 }
 
 .link {
-  color: var(--bright-teal);
+  color: var(--deep-teal);
   text-decoration: none;
   font-weight: 600;
-  transition: color 0.3s ease;
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
 }
 
 .link:hover {
-  color: var(--peach-blush);
-  text-decoration: underline;
+  color: var(--bright-teal);
 }
 
 @media (max-width: 968px) {
