@@ -89,7 +89,7 @@ All colors are defined as CSS variables in `src/components/layout.module.css`.
 1. Deploy your site to Netlify
 2. Enable Identity and Git Gateway in Netlify settings
 3. Access the admin panel at `/admin`
-4. See `NETLIFY_CMS_SETUP.md` for detailed instructions
+4. Access is gated by Netlify Identity login
 
 ### Manual Editing (Developer-Only)
 

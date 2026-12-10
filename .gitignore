@@ -1,3 +1,11 @@
 node_modules/
 .cache/
 public
+
+# Internal admin / CMS ops docs — kept local only, not for the public repo.
+ADMIN_USER_GUIDE.md
+HOW-TO-UPDATE-BLOG.md
+LOCAL_ADMIN_SETUP.md
+LOCAL_ADMIN_TROUBLESHOOTING.md
+LOCAL_PREVIEW.md
+NETLIFY_CMS_SETUP.md
